@@ -25,6 +25,25 @@
 
 }
 
+.form-section,
+.choice-group {
+    display: grid;
+    gap: 2.4rem;
+    min-width: none;
+    border: 0;
+}
+
+.choice-group{
+gap: 1.2rem;
+}
+
+.form-section > legend,
+.choice-group > legend {
+    float: left;
+
+}
+
+
 .form-section {
     display: grid;
     gap: 2.4rem;
@@ -77,7 +96,8 @@
 
 }
 
-.field > label {
+.field > label,
+.choice-group > legend {
     font-family: var(--font-label);
     font-size: 1.2rem;
     font-weight: 700;
@@ -135,6 +155,124 @@
 .join-form ::placeholder {
   font-style: italic;
   color: var(--color-text-faint);
+}
+
+.join-form select {
+  appearance: none;
+  padding-right: 4.4rem;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-gold) 50%),
+    linear-gradient(135deg, var(--color-gold) 50%, transparent 50%);
+  background-position:
+    calc(100% - 2.1rem) 55%,
+    calc(100% - 1.5rem) 55%;
+  background-size: 0.6rem 0.6rem;
+  background-repeat: no-repeat;
+}
+
+.join-form select:invalid {
+  font-style: italic;
+  color: var(--color-text-faint);
+}
+
+.join-form option {
+  font-style: normal;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.6rem, 1fr));
+    gap: 1rem;
+}
+
+.choice {
+    --choice-color: var(--class-color, var(--color-gold));
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+    padding: 2rem 0.6rem 1.6rem;
+    font-family: var(--font-label);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    background: var(--color-input);
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    transition: color 0.3s,
+    background-color 0.3s,
+    box-shadow 0.3s;
+    translate: 0.3s var(--ease-out);
+}
+
+.choice input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.choice .ra {
+    font-size: 3.2rem;
+    color: var(--color-text-faint);
+    transition: color 0.3s,
+    text-shadow 0.3s,
+    scale 0.3 var(--ease-out);
+}
+
+.choice:hover {
+    translate: 0 -0.3rem;
+    color: var(--color-text);
+    border: color-mix(in srgb, var(--choice-color) 50%, transparent);
+    box-shadow: 0 0 1.2rem -0.4rem color-mix(in srgb, var(--choice-color) 30%, transparent);
+}
+
+.choice:hover .ra {
+    color: var(--choice-color);
+}
+
+.choice:has(input:checked) {
+    color: var(--color-gold-light);
+    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--choice-color) 22%, transparent),
+     transparent 75%);
+    border-color: var(--choice-color);
+    box-shadow: var(--class-neon, 0 0 2.4rem -0.8rem var(var(--choice-color)));
+
+}
+
+.choice::after {
+  content: "✦";
+  content: "✦" / "";
+  position: absolute;
+  top: 0.6rem;
+  right: 0.8rem;
+  font-size: 1.2rem;
+  color: var(--choice-color);
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 0.3s,
+    scale 0.3s var(--ease-out);
+}
+
+.choice:has(input:checked)::after {
+  opacity: 1;
+  scale: 1;
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+.choice-group:has(:user-invalid) .choice {
+    border-color: color-mix(in srgb, var(--color-danger) 50%, transparent )
+    
 }
 
 
