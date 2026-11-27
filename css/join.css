@@ -272,7 +272,35 @@ gap: 1.2rem;
 
 .choice-group:has(:user-invalid) .choice {
     border-color: color-mix(in srgb, var(--color-danger) 50%, transparent )
-    
+
+}
+
+.oath {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-size: 1.7rem;
+    font-style: italic;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.oath input {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    margin-top: 0.4rem;
+    accent-color: var(--color-blood-bright);
+    cursor: pointer;
+}
+
+.oath:has(input:checked) {
+    color: var(--color-gold-light);
+}
+
+.oath + .field-hint {
+    padding-left: 3.2rem;
 }
 
 
