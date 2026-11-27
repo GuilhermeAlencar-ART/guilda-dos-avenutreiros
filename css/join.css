@@ -1,0 +1,146 @@
+.join-form {
+    counter-reset: form-section;
+    display: grid;
+    gap: 3.2rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: clamp(2.8rem, 5vw, 5.6rem);
+    border: 1px solid var(--color-border);
+    background: linear-gradient(180deg, #1d1612, #110d0b);
+    outline: 1px solid rgb(201 162 75 / 0.3);
+    outline-offset: -1rem;
+    box-shadow: 0 4rem 8rem -3rem #000,
+    inset 0 0 8rem rgb(0 0 0/0.5);
+}   
+
+.form-note {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--color-text-muted);
+}
+
+.required {
+    font-style: normal;
+    color: var(--color-danger);
+
+}
+
+.form-section {
+    display: grid;
+    gap: 2.4rem;
+    min-width: 0;
+    border: 0;
+}
+
+.form-section > legend {
+    float: left;
+}
+
+.form-section + .form-section {
+    padding-top: 3.2rem;
+    border-top: 1px solid rgb(201 162 75 / 0.15);
+}
+
+.form-section > legend {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-gold-light);
+}
+
+.form-section > legend::before {
+    counter-increment: form-section;
+    content: counter(form-section, upper-roman);
+    height: 3.6rem;
+    display: grid;
+    place-items: center;
+    min-width: 3.6rem;
+    padding-inline: 0.6rem;
+    font-family: var(--font-label);
+    font-size: 1.3rem;
+    color: var(--color-gold-light);
+    background: var(--color-blood);
+    border: 1px solid var(--color-gold);
+}
+
+.form-row {
+    display: grid;
+    gap: 2.4rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.8rem;
+
+}
+
+.field > label {
+    font-family: var(--font-label);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+}
+
+.opitional {
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    color: var(--colorr-text-faint);
+    
+
+}
+
+.field-hint {
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--colorr-text-faint);
+    transition: color 0.3s;
+}
+
+
+.join-form :is(input[type= "text"], input[type="email"], input[type= "number"], select, textarea){
+    width: 100%;
+    padding: 1.4rem 1.6rem;
+    font-size: 1.7rem;
+    font-variant-numeric: lining-nums;
+    color: var(--color-text);
+    background-color: var(--color-input);
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+    transition: border-color 0.3s,
+    box-shadow 0.3s;
+
+}
+
+.join-form textarea {
+    min-height:  12rem;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.join-form :is(input, select, area):focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 0.3rem rgb(201 162 75 / 0.15),
+    0 0 2.4rem -0.6rem rgb(201 162 75 / 0.5);
+
+
+}
+
+.join-form ::placeholder {
+  font-style: italic;
+  color: var(--color-text-faint);
+}
+
+
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: 2fr 1fr;
+  }
+}
