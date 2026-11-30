@@ -74,3 +74,42 @@ html:has(.member-sheet:popover-open) {
     margin-top: -1rem;
     font-size: 1.9rem;
 }
+
+.member-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block: 0.8rem; 
+}
+
+.member-facts div  {
+    padding: 1.2rem 1.4rem;
+    background: rgb(255 255 255/ 0.03);
+    border: 1px solid color-mix(in srgb, var(--class-color) 25%, var(--color-border));
+
+}
+
+.member-facts dt {
+    font-family: var(--font-label);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+
+}
+
+.member-facts dd {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+    font-size: 1.7rem;
+    font-variant-numeric: lining-nums;
+}
+
+.member-facts .ra {
+    font-size: 2rem;
+    color: var(--class-color);
+    
+}
