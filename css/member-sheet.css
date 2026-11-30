@@ -187,3 +187,9 @@ html:has(.member-sheet:popover-open) {
   border-color: var(--class-color);
   rotate: 90deg;
 }
+
+@media  (min-width: 800px)  {
+ .member-sheet-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+ }
+}
