@@ -145,7 +145,7 @@ gap: 1.2rem;
 
 
 .join-form :is(input, select, textarea):user-valid:not(:placeholder-shown){
-    border-color: color-mix(in srgb,var(--color-success) 55%, transparent);
+    border-color: color-mix(in srgb, var(--color-success) 55%, transparent);
 }
 
 .join-form :is(input[type="text"], input[type="email"]):user-valid:not(:placeholder-shown) {
@@ -239,10 +239,14 @@ gap: 1.2rem;
     background: var(--color-input);
     border: 1px solid var(--color-border);
     cursor: pointer;
-    transition: color 0.3s,
-    background-color 0.3s,
-    box-shadow 0.3s;
-    translate: 0.3s var(--ease-out);
+   .choice {
+  /* ... o resto continua igual ... */
+  transition:
+    color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s,
+    translate 0.3s var(--ease-out);
+}
 }
 
 .choice input {
@@ -271,13 +275,10 @@ gap: 1.2rem;
     color: var(--choice-color);
 }
 
-.choice:has(input:checked) {
-    color: var(--color-gold-light);
-    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--choice-color) 22%, transparent),
-     transparent 75%);
-    border-color: var(--choice-color);
-    box-shadow: var(--class-neon, 0 0 2.4rem -0.8rem var(var(--choice-color)));
-
+.choice:has(input:checked) .ra {
+  color: var(--choice-color);
+  scale: 1.15;
+  text-shadow: 0 0 0.8rem color-mix(in srgb, var(--choice-color) 50%, transparent);
 }
 
 .choice::after {
@@ -312,7 +313,7 @@ gap: 1.2rem;
 
 .oath {
     display: flex;
-    align-items: center;
+    align-items:  flex-start;
     gap: 1.2rem;
     font-size: 1.7rem;
     font-style: italic;

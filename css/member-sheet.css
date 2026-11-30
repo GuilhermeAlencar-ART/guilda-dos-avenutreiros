@@ -1,0 +1,76 @@
+.member-sheet {
+    width: min(84rem, 100% - 3.2rem);
+    max-height: calc(100dvh - 3.2rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    color: var(--color-text);
+    background:
+        radial-gradient(ellipse 70% 50% at 100% 0%, color-mix(in srgb, var(--class-color) 10%, transparent), transparent 70%),
+        linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+    border: 1px solid color-mix(in srgb, var(--class-color) 60%, transparent);
+    box-shadow:
+        var(--class-neon),
+        0 4rem 10rem rgb(0 0 0 / 0.8);
+}
+
+.member-sheet:popover-open {
+    display: block;
+
+}
+
+.member-sheet::backdrop {
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(0.4rem);
+}
+
+html:has(.member-sheet:popover-open) {
+    overflow: hidden;
+}
+
+.member-sheet-image {
+    width: 100%;
+    height: auto;
+    max-height: 60dvh;
+    object-fit: cover;
+    object-position: center top;
+    border-bottom: 1px solid color-mix(in srgb, var(--class-color) 40%, transparent);
+
+}
+
+.member-sheet-body {
+    display: grid;
+    gap: 2.4rem 4rem;
+    padding: clamp(2.4rem, 4vw, 4rem);
+}
+
+.member-sheet-header,
+.member-sheet0-lore {
+    display: grid;
+    align-content: start;
+    gap: 1.6rem;
+
+}
+
+.member-sheet-rank {
+    font-family: var(--font-label);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--class-color);
+
+}
+
+.member-sheet h3 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 4vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--color-gold-light);
+    text-shadow: 0 0 2.4rem var(--class-glow);
+}
+
+.member-sheet .member-title {
+    margin-top: -1rem;
+    font-size: 1.9rem;
+}

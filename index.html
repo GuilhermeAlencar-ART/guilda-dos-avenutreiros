@@ -19,6 +19,8 @@
     <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/hero.css" />
     <link rel="stylesheet" href="css/members.css" />
+    <!-- NOVO: folha de estilo da ficha completa dos membros -->
+    <link rel="stylesheet" href="css/member-sheet.css" />
     <link rel="stylesheet" href="css/quests.css" />
     <link rel="stylesheet" href="css/races.css" />
     <link rel="stylesheet" href="css/classes.css" />
@@ -75,7 +77,8 @@
 
       <section id="members">
         <h2>Membros de destaque</h2>
-        <p>Os cinco aventureiros de maior nível da guilda.</p>
+        <!-- NOVO: o texto avisa que o retrato abre a ficha -->
+        <p>Os cinco aventureiros de maior nível da guilda. Clique em um retrato para abrir a ficha completa.</p>
 
         <!-- Cada imagem de retrato tem um style com o enquadramento dela
              (--focus e --zoom), lido pela regra .member-portrait img do members.css -->
@@ -96,8 +99,64 @@
                   style="--focus: 49% 6%; --zoom: 1.35"
                 />
               </div>
-              <button class="member-open" type="button">Ver ficha<span class="sr-only"> de Thalindra</span></button>
+              <!-- NOVO: popovertarget liga o botão à ficha pelo id -->
+              <button class="member-open" type="button" popovertarget="thalindra-sheet">
+                Ver ficha<span class="sr-only"> de Thalindra</span>
+              </button>
             </article>
+
+            <!-- NOVO: ficha completa, um popover. Fica fechada (escondida) até o botão
+                 com popovertarget="thalindra-sheet" ser clicado. Sem JavaScript -->
+            <div class="member-sheet warrior" id="thalindra-sheet" popover role="dialog" aria-labelledby="thalindra-sheet-name">
+              <img
+                class="member-sheet-image"
+                src="assets/thalindra-warrior.jpg"
+                alt=""
+                width="1024"
+                height="559"
+              />
+              <div class="member-sheet-body">
+                <header class="member-sheet-header">
+                  <p class="member-sheet-rank">Membro de destaque · Rank I</p>
+                  <h3 id="thalindra-sheet-name">Thalindra</h3>
+                  <p class="member-title">A Lâmina Rubra</p>
+
+                  <dl class="member-facts">
+                    <div>
+                      <dt>Raça</dt>
+                      <dd><span class="ra ra-knight-helmet" aria-hidden="true"></span>Humana</dd>
+                    </div>
+                    <div>
+                      <dt>Classe</dt>
+                      <dd><span class="ra ra-broadsword" aria-hidden="true"></span>Guerreira</dd>
+                    </div>
+                    <div>
+                      <dt>Nível</dt>
+                      <dd>60</dd>
+                    </div>
+                    <div>
+                      <dt>Arma</dt>
+                      <dd>Alvorada, espada rúnica</dd>
+                    </div>
+                  </dl>
+                </header>
+
+                <div class="member-sheet-lore">
+                  <p>Mestra da guilda há mais de uma década, Thalindra ergueu-se das ruínas de Valdren quando a velha cidadela caiu.</p>
+                  <p>Derrubou sozinha o Troll da Pedra Negra e carrega Alvorada, uma espada rúnica forjada pelos anões do norte. Nenhum aventureiro entra na guilda sem passar pelo seu julgamento.</p>
+
+                  <dl class="stats">
+                    <div style="--value: 96%"><dt>Força</dt><dd>96</dd></div>
+                    <div style="--value: 18%"><dt>Magia</dt><dd>18</dd></div>
+                    <div style="--value: 64%"><dt>Agilidade</dt><dd>64</dd></div>
+                    <div style="--value: 90%"><dt>Resistência</dt><dd>90</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <button class="member-sheet-close" type="button" popovertarget="thalindra-sheet" popovertargetaction="hide" autofocus>
+                <span class="sr-only">Fechar a ficha de Thalindra</span>
+              </button>
+            </div>
           </li>
           <li>
             <article class="member archer">
@@ -114,8 +173,64 @@
                   style="--focus: 51% 8%; --zoom: 1.3"
                 />
               </div>
-              <button class="member-open" type="button">Ver ficha<span class="sr-only"> de Yssa</span></button>
+              <!-- NOVO: popovertarget liga o botão à ficha pelo id -->
+              <button class="member-open" type="button" popovertarget="yssa-sheet">
+                Ver ficha<span class="sr-only"> de Yssa</span>
+              </button>
             </article>
+
+            <!-- NOVO: ficha completa, um popover. Fica fechada (escondida) até o botão
+                 com popovertarget="yssa-sheet" ser clicado. Sem JavaScript -->
+            <div class="member-sheet archer" id="yssa-sheet" popover role="dialog" aria-labelledby="yssa-sheet-name">
+              <img
+                class="member-sheet-image"
+                src="assets/yssa-archer.jpg"
+                alt=""
+                width="853"
+                height="559"
+              />
+              <div class="member-sheet-body">
+                <header class="member-sheet-header">
+                  <p class="member-sheet-rank">Membro de destaque · Rank II</p>
+                  <h3 id="yssa-sheet-name">Yssa</h3>
+                  <p class="member-title">Olho de Falcão</p>
+
+                  <dl class="member-facts">
+                    <div>
+                      <dt>Raça</dt>
+                      <dd><span class="ra ra-knight-helmet" aria-hidden="true"></span>Humana</dd>
+                    </div>
+                    <div>
+                      <dt>Classe</dt>
+                      <dd><span class="ra ra-arrow-cluster" aria-hidden="true"></span>Arqueira</dd>
+                    </div>
+                    <div>
+                      <dt>Nível</dt>
+                      <dd>57</dd>
+                    </div>
+                    <div>
+                      <dt>Arma</dt>
+                      <dd>Arco rúnico dos druidas</dd>
+                    </div>
+                  </dl>
+                </header>
+
+                <div class="member-sheet-lore">
+                  <p>Criada entre os caçadores da Floresta Cinzenta, Yssa rastreia qualquer presa por pegadas que ninguém mais enxerga.</p>
+                  <p>Seu arco rúnico, presente dos druidas, dispara flechas que brilham em verde e acertam alvos a cem passos, mesmo na mais escura das noites.</p>
+
+                  <dl class="stats">
+                    <div style="--value: 62%"><dt>Força</dt><dd>62</dd></div>
+                    <div style="--value: 30%"><dt>Magia</dt><dd>30</dd></div>
+                    <div style="--value: 97%"><dt>Agilidade</dt><dd>97</dd></div>
+                    <div style="--value: 58%"><dt>Resistência</dt><dd>58</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <button class="member-sheet-close" type="button" popovertarget="yssa-sheet" popovertargetaction="hide" autofocus>
+                <span class="sr-only">Fechar a ficha de Yssa</span>
+              </button>
+            </div>
           </li>
           <li>
             <article class="member mage">
@@ -124,16 +239,73 @@
               <p class="member-title">O Tecelão de Tempestades</p>
               <p class="member-class">Mago · Nível 55</p>
               <div class="member-portrait">
+                <!-- CORREÇÃO: --focus voltou ao valor do projeto original -->
                 <img
                   src="assets/bromm-mage.jpg"
                   alt="Retrato de Bromm, o mago"
                   width="1024"
                   height="559"
-                  style="--focus: 51% 20%; --zoom: 1.35"
+                  style="--focus: 51% 10%; --zoom: 1.35"
                 />
               </div>
-              <button class="member-open" type="button">Ver ficha<span class="sr-only"> de Bromm</span></button>
+              <!-- NOVO: popovertarget liga o botão à ficha pelo id -->
+              <button class="member-open" type="button" popovertarget="bromm-sheet">
+                Ver ficha<span class="sr-only"> de Bromm</span>
+              </button>
             </article>
+
+            <!-- NOVO: ficha completa, um popover. Fica fechada (escondida) até o botão
+                 com popovertarget="bromm-sheet" ser clicado. Sem JavaScript -->
+            <div class="member-sheet mage" id="bromm-sheet" popover role="dialog" aria-labelledby="bromm-sheet-name">
+              <img
+                class="member-sheet-image"
+                src="assets/bromm-mage.jpg"
+                alt=""
+                width="1024"
+                height="559"
+              />
+              <div class="member-sheet-body">
+                <header class="member-sheet-header">
+                  <p class="member-sheet-rank">Membro de destaque · Rank III</p>
+                  <h3 id="bromm-sheet-name">Bromm</h3>
+                  <p class="member-title">O Tecelão de Tempestades</p>
+
+                  <dl class="member-facts">
+                    <div>
+                      <dt>Raça</dt>
+                      <dd><span class="ra ra-knight-helmet" aria-hidden="true"></span>Humano</dd>
+                    </div>
+                    <div>
+                      <dt>Classe</dt>
+                      <dd><span class="ra ra-crystal-wand" aria-hidden="true"></span>Mago</dd>
+                    </div>
+                    <div>
+                      <dt>Nível</dt>
+                      <dd>55</dd>
+                    </div>
+                    <div>
+                      <dt>Arma</dt>
+                      <dd>Grimório Trovejante</dd>
+                    </div>
+                  </dl>
+                </header>
+
+                <div class="member-sheet-lore">
+                  <p>Guardião da biblioteca proibida da guilda, Bromm passou trinta anos decifrando grimórios que enlouqueceram todos os seus antecessores.</p>
+                  <p>Dizem que ele guarda uma tempestade inteira na palma da mão, e que já a libertou uma vez: na noite em que tentaram saquear os arquivos.</p>
+
+                  <dl class="stats">
+                    <div style="--value: 24%"><dt>Força</dt><dd>24</dd></div>
+                    <div style="--value: 98%"><dt>Magia</dt><dd>98</dd></div>
+                    <div style="--value: 45%"><dt>Agilidade</dt><dd>45</dd></div>
+                    <div style="--value: 40%"><dt>Resistência</dt><dd>40</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <button class="member-sheet-close" type="button" popovertarget="bromm-sheet" popovertargetaction="hide" autofocus>
+                <span class="sr-only">Fechar a ficha de Bromm</span>
+              </button>
+            </div>
           </li>
           <li>
             <article class="member rogue">
@@ -150,8 +322,64 @@
                   style="--focus: 53% 10%; --zoom: 1.3"
                 />
               </div>
-              <button class="member-open" type="button">Ver ficha<span class="sr-only"> de Dravyn</span></button>
+              <!-- NOVO: popovertarget liga o botão à ficha pelo id -->
+              <button class="member-open" type="button" popovertarget="dravyn-sheet">
+                Ver ficha<span class="sr-only"> de Dravyn</span>
+              </button>
             </article>
+
+            <!-- NOVO: ficha completa, um popover. Fica fechada (escondida) até o botão
+                 com popovertarget="dravyn-sheet" ser clicado. Sem JavaScript -->
+            <div class="member-sheet rogue" id="dravyn-sheet" popover role="dialog" aria-labelledby="dravyn-sheet-name">
+              <img
+                class="member-sheet-image"
+                src="assets/dravyn-rogue.jpg"
+                alt=""
+                width="883"
+                height="559"
+              />
+              <div class="member-sheet-body">
+                <header class="member-sheet-header">
+                  <p class="member-sheet-rank">Membro de destaque · Rank IV</p>
+                  <h3 id="dravyn-sheet-name">Dravyn</h3>
+                  <p class="member-title">Sombra Silenciosa</p>
+
+                  <dl class="member-facts">
+                    <div>
+                      <dt>Raça</dt>
+                      <dd><span class="ra ra-leaf" aria-hidden="true"></span>Elfo</dd>
+                    </div>
+                    <div>
+                      <dt>Classe</dt>
+                      <dd><span class="ra ra-hood" aria-hidden="true"></span>Ladino</dd>
+                    </div>
+                    <div>
+                      <dt>Nível</dt>
+                      <dd>52</dd>
+                    </div>
+                    <div>
+                      <dt>Arma</dt>
+                      <dd>Adagas gêmeas do Crepúsculo</dd>
+                    </div>
+                  </dl>
+                </header>
+
+                <div class="member-sheet-lore">
+                  <p>Nenhuma fechadura resiste a ele. Dravyn já roubou a coroa de um rei só por diversão e a devolveu na noite seguinte, deixando apenas uma pena violeta sobre o trono.</p>
+                  <p>Hoje usa seus talentos para descobrir o que os inimigos da guilda escondem nos porões e nas sombras.</p>
+
+                  <dl class="stats">
+                    <div style="--value: 48%"><dt>Força</dt><dd>48</dd></div>
+                    <div style="--value: 36%"><dt>Magia</dt><dd>36</dd></div>
+                    <div style="--value: 95%"><dt>Agilidade</dt><dd>95</dd></div>
+                    <div style="--value: 52%"><dt>Resistência</dt><dd>52</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <button class="member-sheet-close" type="button" popovertarget="dravyn-sheet" popovertargetaction="hide" autofocus>
+                <span class="sr-only">Fechar a ficha de Dravyn</span>
+              </button>
+            </div>
           </li>
           <li>
             <article class="member cleric">
@@ -160,16 +388,73 @@
               <p class="member-title">Portador da Aurora</p>
               <p class="member-class">Clérigo · Nível 50</p>
               <div class="member-portrait">
+                <!-- CORREÇÃO: --focus voltou ao valor do projeto original -->
                 <img
                   src="assets/doran-cleric.jpg"
                   alt="Retrato de Doran, o clérigo"
                   width="1024"
                   height="565"
-                  style="--focus: 53% 30%; --zoom: 1.3"
+                  style="--focus: 53% 12%; --zoom: 1.3"
                 />
               </div>
-              <button class="member-open" type="button">Ver ficha<span class="sr-only"> de Doran</span></button>
+              <!-- NOVO: popovertarget liga o botão à ficha pelo id -->
+              <button class="member-open" type="button" popovertarget="doran-sheet">
+                Ver ficha<span class="sr-only"> de Doran</span>
+              </button>
             </article>
+
+            <!-- NOVO: ficha completa, um popover. Fica fechada (escondida) até o botão
+                 com popovertarget="doran-sheet" ser clicado. Sem JavaScript -->
+            <div class="member-sheet cleric" id="doran-sheet" popover role="dialog" aria-labelledby="doran-sheet-name">
+              <img
+                class="member-sheet-image"
+                src="assets/doran-cleric.jpg"
+                alt=""
+                width="1024"
+                height="565"
+              />
+              <div class="member-sheet-body">
+                <header class="member-sheet-header">
+                  <p class="member-sheet-rank">Membro de destaque · Rank V</p>
+                  <h3 id="doran-sheet-name">Doran</h3>
+                  <p class="member-title">Portador da Aurora</p>
+
+                  <dl class="member-facts">
+                    <div>
+                      <dt>Raça</dt>
+                      <dd><span class="ra ra-dragon" aria-hidden="true"></span>Draconato</dd>
+                    </div>
+                    <div>
+                      <dt>Classe</dt>
+                      <dd><span class="ra ra-sun-symbol" aria-hidden="true"></span>Clérigo</dd>
+                    </div>
+                    <div>
+                      <dt>Nível</dt>
+                      <dd>50</dd>
+                    </div>
+                    <div>
+                      <dt>Arma</dt>
+                      <dd>Cajado do Sol Partido</dd>
+                    </div>
+                  </dl>
+                </header>
+
+                <div class="member-sheet-lore">
+                  <p>Último sacerdote do Templo do Sol Partido, Doran é a voz sagrada do grupo.</p>
+                  <p>Suas preces já trouxeram aliados de volta do limiar da morte, e a luz do seu cajado ilumina até as criptas mais profundas.</p>
+
+                  <dl class="stats">
+                    <div style="--value: 60%"><dt>Força</dt><dd>60</dd></div>
+                    <div style="--value: 90%"><dt>Magia</dt><dd>90</dd></div>
+                    <div style="--value: 40%"><dt>Agilidade</dt><dd>40</dd></div>
+                    <div style="--value: 85%"><dt>Resistência</dt><dd>85</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <button class="member-sheet-close" type="button" popovertarget="doran-sheet" popovertargetaction="hide" autofocus>
+                <span class="sr-only">Fechar a ficha de Doran</span>
+              </button>
+            </div>
           </li>
         </ol>
       </section>
@@ -559,7 +844,7 @@
                   aria-describedby="character-name-hint"
                   required
                 />
-                <!-- NOVO: pattern só aceita letras (de qualquer idioma), apóstrofo, espaço e hífen.
+                <!-- pattern só aceita letras (de qualquer idioma), apóstrofo, espaço e hífen.
                      A dica passa a explicar essa regra, porque é ela que vira a mensagem de erro -->
                 <p class="field-hint" id="character-name-hint">
                   De 2 a 30 caracteres. Use letras, espaço, hífen ou apóstrofo.
@@ -598,7 +883,7 @@
                 aria-describedby="email-hint"
                 required
               />
-              <!-- NOVO: o pattern acima exige um ponto depois do @ (o type="email" sozinho aceita "a@b") -->
+              <!-- o pattern acima exige um ponto depois do @ (o type="email" sozinho aceita "a@b") -->
               <p class="field-hint" id="email-hint">
                 Use um e-mail válido, como voce@exemplo.com. É por ele que o conselho enviará a resposta.
               </p>
@@ -609,7 +894,7 @@
           <fieldset class="form-section">
             <legend>Origem e vocação</legend>
 
-            <!-- NOVO: grupo de escolha da raça. É um fieldset dentro do fieldset: o legend
+            <!-- grupo de escolha da raça. É um fieldset dentro do fieldset: o legend
                  "Raça" dá nome ao grupo inteiro de rádios para o leitor de tela.
                  Todos os rádios têm o mesmo name, por isso só um pode ficar marcado.
                  Basta um required (no primeiro) para o grupo todo virar obrigatório -->
@@ -650,7 +935,7 @@
               <p class="field-hint" id="race-hint">Escolha uma das seis raças aceitas pela guilda.</p>
             </fieldset>
 
-            <!-- NOVO: grupo de escolha da classe. Cada label leva a classe do personagem
+            <!-- grupo de escolha da classe. Cada label leva a classe do personagem
                  (warrior, mage...), então herda a --class-color que já existe no global.css -->
             <fieldset class="choice-group" aria-describedby="class-hint">
               <legend>Classe <span class="required" aria-hidden="true">*</span></legend>
@@ -718,7 +1003,7 @@
               <p class="field-hint" id="backstory-hint">Até 500 caracteres.</p>
             </div>
 
-            <!-- NOVO: juramento. O label envolve o checkbox e o texto, então clicar
+            <!-- juramento. O label envolve o checkbox e o texto, então clicar
                  em qualquer parte da frase marca a caixa -->
             <div class="field">
               <label class="oath">
