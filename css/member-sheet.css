@@ -111,5 +111,49 @@ html:has(.member-sheet:popover-open) {
 .member-facts .ra {
     font-size: 2rem;
     color: var(--class-color);
-    
+
+}
+
+.member-sheet-lore p {
+    font-size: 1.7rem;
+    line-height: 1.7;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 2.4rem;
+    margin-top: 0.8rem;
+    padding-top: 2rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-gold) 15%, transparent);
+
+}
+
+.stats div {
+    display: grid;
+    grid-template-columns: 1FR auto;
+    row-gap: 0.6rem;
+    font-family: var(--font-label);
+    font-size: 1.1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+}
+
+.stats dt {
+    color: var(--color-text-muted)
+}
+
+.stats dd {
+    font-weight: 700;
+    color: var(--color-gold-light)
+}
+
+.stats div::after {
+    content:"" ;
+    grid-column: 1/ 1;
+    height: 0.5rem;
+  background:
+    linear-gradient(90deg, var(--class-color), var(--color-gold-light)) left / var(--value) 100% no-repeat,
+    rgb(255 255 255 / 0.08);
 }
