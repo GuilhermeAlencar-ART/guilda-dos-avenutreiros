@@ -1,0 +1,195 @@
+.member-sheet {
+    width: min(84rem, 100% - 3.2rem);
+    max-height: calc(100dvh - 3.2rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    color: var(--color-text);
+    background:
+        radial-gradient(ellipse 70% 50% at 100% 0%, color-mix(in srgb, var(--class-color) 10%, transparent), transparent 70%),
+        linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+    border: 1px solid color-mix(in srgb, var(--class-color) 60%, transparent);
+    box-shadow:
+        var(--class-neon),
+        0 4rem 10rem rgb(0 0 0 / 0.8);
+}
+
+.member-sheet:popover-open {
+    display: block;
+
+}
+
+.member-sheet::backdrop {
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(0.4rem);
+}
+
+html:has(.member-sheet:popover-open) {
+    overflow: hidden;
+}
+
+.member-sheet-image {
+    width: 100%;
+    height: auto;
+    max-height: 60dvh;
+    object-fit: cover;
+    object-position: center top;
+    border-bottom: 1px solid color-mix(in srgb, var(--class-color) 40%, transparent);
+
+}
+
+.member-sheet-body {
+    display: grid;
+    gap: 2.4rem 4rem;
+    padding: clamp(2.4rem, 4vw, 4rem);
+}
+
+.member-sheet-header,
+.member-sheet0-lore {
+    display: grid;
+    align-content: start;
+    gap: 1.6rem;
+
+}
+
+.member-sheet-rank {
+    font-family: var(--font-label);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--class-color);
+
+}
+
+.member-sheet h3 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 4vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--color-gold-light);
+    text-shadow: 0 0 2.4rem var(--class-glow);
+}
+
+.member-sheet .member-title {
+    margin-top: -1rem;
+    font-size: 1.9rem;
+}
+
+.member-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block: 0.8rem; 
+}
+
+.member-facts div  {
+    padding: 1.2rem 1.4rem;
+    background: rgb(255 255 255/ 0.03);
+    border: 1px solid color-mix(in srgb, var(--class-color) 25%, var(--color-border));
+
+}
+
+.member-facts dt {
+    font-family: var(--font-label);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+
+}
+
+.member-facts dd {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+    font-size: 1.7rem;
+    font-variant-numeric: lining-nums;
+}
+
+.member-facts .ra {
+    font-size: 2rem;
+    color: var(--class-color);
+
+}
+
+.member-sheet-lore p {
+    font-size: 1.7rem;
+    line-height: 1.7;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 2.4rem;
+    margin-top: 0.8rem;
+    padding-top: 2rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-gold) 15%, transparent);
+
+}
+
+.stats div {
+    display: grid;
+    grid-template-columns: 1FR auto;
+    row-gap: 0.6rem;
+    font-family: var(--font-label);
+    font-size: 1.1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+}
+
+.stats dt {
+    color: var(--color-text-muted)
+}
+
+.stats dd {
+    font-weight: 700;
+    color: var(--color-gold-light)
+}
+
+.stats div::after {
+    content:"" ;
+    grid-column: 1/ 1;
+    height: 0.5rem;
+  background:
+    linear-gradient(90deg, var(--class-color), var(--color-gold-light)) left / var(--value) 100% no-repeat,
+    rgb(255 255 255 / 0.08);
+}
+
+.member-sheet-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    color: var(--color-gold-light);
+    background: color-mix(in srgb, var(--color-bg) 75%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 20%, transparent);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s,
+    border-color 0.3s,
+    rotate 0.4 var (--ease-out);
+}
+
+.member-sheet-close::before {
+  content: "✕";
+  content: "✕" / "";
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.member-sheet-close:hover {
+  background-color: var(--color-blood);
+  border-color: var(--class-color);
+  rotate: 90deg;
+}
+
+@media  (min-width: 800px)  {
+ .member-sheet-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+ }
+}
