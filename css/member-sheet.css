@@ -157,3 +157,33 @@ html:has(.member-sheet:popover-open) {
     linear-gradient(90deg, var(--class-color), var(--color-gold-light)) left / var(--value) 100% no-repeat,
     rgb(255 255 255 / 0.08);
 }
+
+.member-sheet-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    color: var(--color-gold-light);
+    background: color-mix(in srgb, var(--color-bg) 75%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 20%, transparent);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s,
+    border-color 0.3s,
+    rotate 0.4 var (--ease-out);
+}
+
+.member-sheet-close::before {
+  content: "✕";
+  content: "✕" / "";
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.member-sheet-close:hover {
+  background-color: var(--color-blood);
+  border-color: var(--class-color);
+  rotate: 90deg;
+}
