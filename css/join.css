@@ -256,6 +256,15 @@ gap: 1.2rem;
     cursor: pointer;
 }
 
+.choice:has(input:checked) {
+  color: var(--color-gold-light);
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--choice-color) 22%, transparent), transparent 75%),
+    var(--color-input);
+  border-color: var(--choice-color);
+  box-shadow: var(--class-neon, 0 0 2.4rem -0.8rem var(--choice-color));
+}
+
 .choice .ra {
     font-size: 3.2rem;
     color: var(--color-text-faint);
