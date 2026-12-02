@@ -3,6 +3,8 @@
     max-height: calc(100dvh - 3.2rem);
     margin: auto;
     padding: 0;
+      scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
     overflow: auto;
     color: var(--color-text);
     background:
