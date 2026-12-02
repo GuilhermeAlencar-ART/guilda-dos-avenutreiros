@@ -225,3 +225,31 @@
         translate: -50% -0.8rem;
     }
 }
+
+
+@media (min-width: 1024px) {
+    .members {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: start;
+        gap: 2rem;
+        overflow: visible;
+        padding-inline: 0;
+    }
+
+    .members > li:nth-child(1) {
+       order: 3;
+    }
+    .members > li:nth-child(2) {
+        order: 2; margin-top: 4rem;
+    }
+    .members > li:nth-child(3) {
+        order: 4; margin-top: 4rem;
+    }
+    .members > li:nth-child(4) {
+        order: 1; margin-top: 8rem;
+    }
+    .members > li:nth-child(5) {
+        order: 5; margin-top: 8rem;
+    }
+}
