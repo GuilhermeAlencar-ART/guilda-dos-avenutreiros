@@ -187,6 +187,68 @@ html:has(.member-sheet:popover-open) {
   rotate: 90deg;
 }
 
+
+.member-sheet,
+.member-sheet::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.35s,
+    translate 0.45s var(--ease-out),
+    scale 0.45s var(--ease-out),
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+
+.member-sheet {
+    translate: 0 2.4rem;
+    scale: 0.97;
+}
+
+.member-sheet:popover-open,
+.member-sheet:popover-open::backdrop {
+  opacity: 1;
+
+  
+}
+
+.member-sheet:popover-open {
+   translate: 0 0;
+   scale: 0.97;
+}
+
+@starting-style {
+    .member-sheet:popover-open,
+    .member-sheet:popover-open::backdrop {
+        opacity: 0;
+       
+    }
+    .member-sheet:popover-open {
+        translate: 0 2.4rem;
+        scale: 0.97;
+    }
+
+    .member-sheet:popover-open .stats div::after {
+        animation: fill-bar 1s 0.3s var(--ease-out) both;
+    }
+
+
+    .member-sheet:popover-open .stats div::after {
+  animation: fill-bar 1s 0.3s var(--ease-out) both;
+}
+
+.member-sheet:popover-open .stats div:nth-child(2)::after { animation-delay: 0.4s; }
+.member-sheet:popover-open .stats div:nth-child(3)::after { animation-delay: 0.5s; }
+.member-sheet:popover-open .stats div:nth-child(4)::after { animation-delay: 0.6s; }
+
+
+    @keyframes fill-bar {
+        from {
+            background-size: 0 100%;
+        }
+    }
+    
+}
+
 @media  (min-width: 800px)  {
  .member-sheet-body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
