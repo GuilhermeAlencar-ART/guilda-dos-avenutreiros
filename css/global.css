@@ -253,6 +253,13 @@ box-shadow: none;
 }
 
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+
 @keyframes spin {
   to {
     rotate: 360deg;

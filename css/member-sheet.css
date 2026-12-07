@@ -26,6 +26,8 @@
     backdrop-filter: blur(0.4rem);
 }
 
+
+
 html:has(.member-sheet:popover-open) {
     overflow: hidden;
 }
@@ -47,7 +49,7 @@ html:has(.member-sheet:popover-open) {
 }
 
 .member-sheet-header,
-.member-sheet0-lore {
+.member-sheet-lore {
     display: grid;
     align-content: start;
     gap: 1.6rem;

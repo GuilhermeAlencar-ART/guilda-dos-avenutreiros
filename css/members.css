@@ -220,6 +220,13 @@
     inset: 0;
 }
 
+/* members.css */
+@media (prefers-reduced-motion: no-preference) {
+  .member-crown {
+    animation: float 2.4s ease-in-out infinite alternate;
+  }
+}
+
 @keyframes float {
     to {
         translate: -50% -0.8rem;

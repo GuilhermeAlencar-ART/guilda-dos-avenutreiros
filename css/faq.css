@@ -82,6 +82,14 @@
     animation: faq-open 0.4s var(--ease-out);
 }
 
+
+/* faq.css */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list details[open] p {
+    animation: faq-open 0.4s var(--ease-out);
+  }
+}
+
 @keyframes faq-open {
     from {
         opacity: 0;
